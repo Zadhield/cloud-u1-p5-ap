@@ -74,5 +74,10 @@ resource "aws_rds_cluster" "mi-cluster" {
  deletion_protection = false
  tags = {
    Name = "Mi-Cluster-PostgreSQL"
- }
+   }
+
 }
+resource "aws_db_cluster_snapshot" "mi-backup" {
+    db_cluster_identifier = aws_rds_cluster.mi-cluster.id 
+    db_cluster_snapshot_identifier= "mi-snapshot-22122027"
+    }
